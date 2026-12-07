@@ -1,6 +1,8 @@
 package MD;
 
-public enum ValorEspanyola {
+import java.io.Serializable;
+
+public enum ValorEspanyola implements Serializable {
 
 	UNO("UNO"), DOS("DOS"), TRES("TRES"), CUATRO("CUATRO"), CINCO("CINCO"), SEIS("SEIS"), SIETE("SIETE"), SOTA("SOTA"),
 	CABALLO("CABALLO"), REY("REY");

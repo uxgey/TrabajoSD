@@ -1,6 +1,8 @@
 package MD;
 
-public enum PaloEspanyola {
+import java.io.Serializable;
+
+public enum PaloEspanyola  implements Serializable {
 	
 	ORO("ORO"), ESPADAS("ESPADAS"), COPAS("COPAS"), BASTOS("BASTOS");
 	
