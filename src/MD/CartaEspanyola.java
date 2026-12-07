@@ -34,7 +34,7 @@ public class CartaEspanyola extends Carta implements Serializable {
 			return true;
 		}
 		
-		if(c.getClass().equals(this.getClass())) {
+		if(c instanceof CartaEspanyola) {
 			CartaEspanyola ce = (CartaEspanyola) c;
 			return valor.equals(ce.valor) && palo.equals(ce.palo);
 		}

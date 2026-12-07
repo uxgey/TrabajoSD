@@ -13,10 +13,6 @@ public enum ValorEspanyola implements Serializable {
 		this.nombre = nombre;
 	}
 
-	public boolean equals(ValorEspanyola p) {
-		return p != null ? p.ordinal() == ordinal() : false;
-	}
-
 	public boolean maior(ValorEspanyola p) {
 		return p != null ? ordinal() > p.ordinal() : false;
 	}

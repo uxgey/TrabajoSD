@@ -12,10 +12,6 @@ public enum PaloEspanyola  implements Serializable {
 		this.nombre = nombre;
 	}
 	
-	public boolean equals(PaloEspanyola p) {
-		return p!=null ? p.ordinal() == ordinal() : false;
-	}
-	
 	public boolean maior(PaloEspanyola p) {
 		return p!=null ? ordinal()>p.ordinal() : false;
 	}

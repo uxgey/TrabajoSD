@@ -1,0 +1,73 @@
+package P;
+
+import java.io.IOException;
+import java.net.Socket;
+import java.util.List;
+
+import MD.Baraja;
+import MD.CartaEspanyolaBrisca;
+import MD.OPCIONES;
+
+public class JugadoresBrisca extends Multijugador {
+	
+	public JugadoresBrisca() {
+		Socket server = null;
+		try {
+			server = new Socket("127.0.0.1", 9999);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		super(server);
+		enviar(OPCIONES.BRISCA);
+	}
+	
+	public CartaEspanyolaBrisca recibirCarta() {
+		CartaEspanyolaBrisca c = null;
+		Object o = recibir();
+		if(o!=null && o.getClass() == c.getClass()) {
+			c = (CartaEspanyolaBrisca) o;
+		}
+		return c;
+	}
+	
+	public List<CartaEspanyolaBrisca> recibirCartas(){
+		List<CartaEspanyolaBrisca> c = null;
+		Object o = recibir();
+		if(o!=null && (o instanceof List<?> l) && ((l.isEmpty()) || (l.get(0) instanceof CartaEspanyolaBrisca))) {
+			c = (List<CartaEspanyolaBrisca>) o;
+		}
+		return c;
+	}
+	
+	public Baraja recibirBaraja() {
+		Baraja bar = null;
+		Object o = recibir();
+		
+		if(o!=null && o instanceof Baraja b) {
+			bar = b;
+		}
+		
+		return bar;
+	}
+	
+	public boolean recibirGanador() {
+		Boolean b = false;
+		Object o = recibir();
+		
+		if(o!=null && o instanceof Boolean bo) {
+			b = bo;
+		}
+		
+		return b;
+	}
+	
+	public void enviarCarta(CartaEspanyolaBrisca c) {
+		enviar(c);
+	}
+	
+	public void enviarPuntos(int pt) {
+		enviar(pt);
+	}
+
+}
