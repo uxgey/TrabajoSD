@@ -1,12 +1,14 @@
 package MD;
 
+import java.io.Serializable;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
 
-public class Baraja {
+public class Baraja implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
 	private Deque<Carta> cartas;
 	
 	public Baraja() {

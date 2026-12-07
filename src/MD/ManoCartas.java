@@ -1,10 +1,12 @@
 package MD;
 
+import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
-public class ManoCartas {
+public class ManoCartas implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
 	private List<Carta> cartas;
 	
 	public ManoCartas() {
