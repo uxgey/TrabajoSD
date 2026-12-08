@@ -51,7 +51,7 @@ public class InterfazConsola {
 		List<CartaEspanyolaBrisca> cartas;
 		boolean fin = false;
 
-		while (!pb.isVacio()) {
+		while (!pb.cerrada() && !pb.isVacio()) {
 			System.out.println("~~ TRIUNFO ~~ " + pb.triunfo());
 			if ((cartas = pb.mostrarMesa()) != null && !cartas.isEmpty()) {
 				System.out.println("\t*** MESA ***");
@@ -68,7 +68,10 @@ public class InterfazConsola {
 			}
 		}
 
-		System.out.println(pb.determinarGanador() ? "GANASTE" : "PERDISTE");
+		if (!pb.cerrada()) {
+			System.out.println(pb.determinarGanador() ? "GANASTE" : "PERDISTE");
+			pb.cerrar();
+		}
 	}
 
 	private void mostrarCartas(List<Carta> list) {

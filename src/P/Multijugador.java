@@ -58,5 +58,13 @@ public abstract class Multijugador {
 	public boolean conexionCerrada() {
 		return cliente.isClosed();
 	}
+	
+	public void cerrar() {
+		try {
+			if(cliente!=null) {
+				cliente.close();
+			}
+		}catch(IOException io) {}
+	}
 
 }

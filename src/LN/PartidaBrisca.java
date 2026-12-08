@@ -65,4 +65,12 @@ public class PartidaBrisca {
 		other.enviarPuntos(jugador.contarPuntos());
 		return other.recibirGanador();
 	}
+	
+	public boolean cerrada() {
+		return other.conexionCerrada();
+	}
+	
+	public void cerrar() {
+		other.cerrar();
+	}
 }
