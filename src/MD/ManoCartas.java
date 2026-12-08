@@ -28,5 +28,9 @@ public class ManoCartas implements Serializable {
 	public List<Carta> mostrarCartas(){
 		return cartas;
 	}
+	
+	public boolean isVacio() {
+		return cartas.isEmpty();
+	}
 
 }
