@@ -14,8 +14,11 @@ public abstract class Multijugador {
 
 	protected Multijugador(Socket server) {
 		cliente = server;
+		if(cliente == null) {
+			cerrada =true;
+			return;
+		}
 		try {
-			cliente.setSoTimeout(1200000);
 			out = new ObjectOutputStream(server.getOutputStream());
 			out.flush();
 
@@ -30,7 +33,7 @@ public abstract class Multijugador {
 	public Object recibir() {
 		Object o = null;
 		try {
-			if (!cliente.isClosed()) {
+			if (!conexionCerrada()) {
 				o = in.readObject();
 			}
 		} catch (ClassNotFoundException e) {
@@ -43,7 +46,7 @@ public abstract class Multijugador {
 
 	public void enviar(Object o) {
 		try {
-			if (!cerrada && !cliente.isClosed()) {
+			if (!conexionCerrada()) {
 				out.writeObject(o);
 				out.flush();
 			}
@@ -53,7 +56,7 @@ public abstract class Multijugador {
 	}
 	
 	public boolean conexionCerrada() {
-		return cerrada || cliente.isClosed();
+		return cerrada || cliente==null || cliente.isClosed();
 	}
 	
 	public void cerrar() {

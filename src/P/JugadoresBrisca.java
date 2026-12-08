@@ -2,6 +2,7 @@ package P;
 
 import java.io.IOException;
 import java.net.Socket;
+import java.net.UnknownHostException;
 import java.util.List;
 
 import MD.Baraja;
@@ -13,16 +14,18 @@ public class JugadoresBrisca extends Multijugador {
 	public JugadoresBrisca() {
 		Socket s = crearSocket();
 		super(s);
-		if(s == null) {
+		if (s == null) {
 			cerrada = true;
+		} else {
+			enviar(OPCIONES.BRISCA);
 		}
-		enviar(OPCIONES.BRISCA);
 	}
 
 	private static Socket crearSocket() {
 		Socket server = null;
 		try {
 			server = new Socket("127.0.0.1", 9999);
+		} catch (UnknownHostException uh) {
 		} catch (IOException e) {
 		}
 		return server;
