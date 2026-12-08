@@ -25,8 +25,8 @@ public class JugadoresBrisca extends Multijugador {
 	public CartaEspanyolaBrisca recibirCarta() {
 		CartaEspanyolaBrisca c = null;
 		Object o = recibir();
-		if(o!=null && o.getClass() == c.getClass()) {
-			c = (CartaEspanyolaBrisca) o;
+		if(o!=null && o instanceof CartaEspanyolaBrisca co) {
+			return co;
 		}
 		return c;
 	}

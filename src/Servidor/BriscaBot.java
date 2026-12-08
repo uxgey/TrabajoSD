@@ -46,4 +46,8 @@ public class BriscaBot extends JugadorServidorBrisca {
 	public void setMesa(List<CartaEspanyolaBrisca> m) {
 		mesa = m;
 	}
+	
+	public void triunfo(CartaEspanyolaBrisca c) {
+		jbb.setTriunfo(c);
+	}
 }

@@ -33,7 +33,7 @@ public class JugadorBriscaBot extends JugadorCartas implements JugarConPuntos {
 		CartaEspanyolaBrisca b = null;
 		List<CartaEspanyolaBrisca> l = null, m = null;
 
-		if (!mesa.isEmpty()) {
+		if (mesa != null && !mesa.isEmpty()) {
 			if(contarPuntos(mesa) > 0) {
 				if(!(l = palo(triunfo,mesa)).isEmpty() && !(m = paloCartas(triunfo)).isEmpty()) {
 					return maior(m);
@@ -43,7 +43,8 @@ public class JugadorBriscaBot extends JugadorCartas implements JugarConPuntos {
 			}
 		}
 
-		return menor(noPalo(triunfo));
+		CartaEspanyolaBrisca br = menor(noPalo(triunfo));
+		return br!=null ? br : menorC(jugador.mostrarCartas());
 	}
 
 	private int contarPuntos(List<CartaEspanyolaBrisca> mesa) {
@@ -112,6 +113,19 @@ public class JugadorBriscaBot extends JugadorCartas implements JugarConPuntos {
 			if(c==null || ce.pts() < ptos) {
 				c = ce;
 				ptos = ce.pts();
+			}
+		}
+		return c;
+	}
+	
+	private CartaEspanyolaBrisca menorC(List<Carta> b){
+		int ptos = 11;
+		CartaEspanyolaBrisca c = null, n = null;
+		for(Carta ce: b) {
+			n = (CartaEspanyolaBrisca) ce;
+			if(c==null || n.pts() < ptos) {
+				c = n;
+				ptos = n.pts();
 			}
 		}
 		return c;

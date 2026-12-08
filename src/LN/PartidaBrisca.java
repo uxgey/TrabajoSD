@@ -36,7 +36,8 @@ public class PartidaBrisca {
 	}
 
 	public void elegirCarta(CartaEspanyolaBrisca c) {
-		other.enviarCarta( c);		
+		other.enviarCarta(c);
+		jugador.elegirCarta(c);
 	}
 
 	public boolean ponerCarta() {

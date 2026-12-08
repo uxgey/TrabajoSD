@@ -33,14 +33,15 @@ public class AtenderServidor extends Thread {
 		List<JugadorServidor> jugador = new LinkedList<>();
 		try {
 			OPCIONES op = (OPCIONES) in.readObject();
+			Clientes c = new Clientes(cliente,out,in);
 			if(op.equals(OPCIONES.BRISCA)) {
 				if(bris.isEmpty()) {
-					bris.add(new Clientes(cliente,out,in));
+					bris.add(c);
 					long t = System.currentTimeMillis();
-					while(bris.contains(cliente) && System.currentTimeMillis() < 3000);
+					while(bris.contains(c) && System.currentTimeMillis() - t < 3000);
 					
-					if(bris.contains(cliente)) {
-						bris.remove(cliente);
+					if(bris.contains(c)) {
+						bris.remove(c);
 						jugador.add(new JuegaServ(out,in));
 						jugador.add(new BriscaBot());
 					}

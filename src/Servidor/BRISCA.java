@@ -9,118 +9,131 @@ import MD.PaloEspanyola;
 import MD.ValorEspanyola;
 
 public class BRISCA {
-	
+
 	private Baraja cartas;
 	private CartaEspanyolaBrisca triunfo;
 	private List<CartaEspanyolaBrisca> mesa;
 	private List<JugadorServidor> j;
 	private int turno;
-	
+
 	public BRISCA(List<JugadorServidor> juega) {
 		j = juega;
 		turno = 0;
-		
+
 		cartas = crearBaraja();
 		cartas.barajar();
-		
-		for(int i = 0; i<3; i++) {
+
+		for (int i = 0; i < 3; i++) {
 			enviarCartas();
 		}
 		triunfo = (CartaEspanyolaBrisca) cartas.sacarCarta();
-		for(JugadorServidor jug: juega) {
-			((JugadorServidorBrisca)jug).enviarCarta(triunfo);
+		for (JugadorServidor jug : juega) {
+			if (jug instanceof BriscaBot bb) {
+				bb.triunfo(triunfo);
+			} else {
+				((JugadorServidorBrisca) jug).enviarCarta(triunfo);
+			}
 		}
-		
-		while(!cartas.isVacio()) {
+
+		while (!cartas.isVacio()) {
 			mesa = recibirCartas();
 			turno = determinarGanador(mesa);
 			for (int i = 0; i < j.size(); i++) {
-				((JugadorServidorBrisca)j.get(i)).enviarCartas(i == turno ? mesa : null);
+				((JugadorServidorBrisca) j.get(i)).enviarCartas(i == turno ? mesa : null);
 				if (!cartas.isVacio()) {
-					((JugadorServidorBrisca)j.get(i)).enviarCarta((CartaEspanyolaBrisca) cartas.sacarCarta());
+					((JugadorServidorBrisca) j.get(i)).enviarCarta((CartaEspanyolaBrisca) cartas.sacarCarta());
 				} else {
-					((JugadorServidorBrisca)j.get(i)).enviarCarta(triunfo);
+					((JugadorServidorBrisca) j.get(i)).enviarCarta(triunfo);
 				}
 			}
 		}
-		
+
 		for (int i = 0; i < 3; i++) {
 			mesa = recibirCartas();
 			turno = determinarGanador(mesa);
-			for (int c = 0; c < j.size(); i++) {
-				((JugadorServidorBrisca)j.get(c)).enviarCartas(i == turno ? mesa : null);
+			for (int c = 0; c < j.size(); c++) {
+				((JugadorServidorBrisca) j.get(c)).enviarCartas(c == turno ? mesa : null);
 				if (i == 0) {
-					((JugadorServidorBrisca)j.get(c)).enviarCarta(null);
+					((JugadorServidorBrisca) j.get(c)).enviarCarta(null);
 				}
 			}
 		}
 
 		turno = getPuntos();
-		for(int i = 0; i<j.size();i++) {
-			if(((JugadorServidorBrisca)j.get(i)) instanceof JuegaServ jug) {
+		for (int i = 0; i < j.size(); i++) {
+			if (((JugadorServidorBrisca) j.get(i)) instanceof JuegaServ jug) {
 				jug.enviarGanador(i == turno);
 			}
 		}
-		
+
 	}
-	
+
 	private Baraja crearBaraja() {
 		Baraja bar = new Baraja();
-		for(PaloEspanyola p: PaloEspanyola.values()) {
-			for(ValorEspanyola v: ValorEspanyola.values()) {
-				bar.ponerCarta(new CartaEspanyolaBrisca(v,p));
+		for (PaloEspanyola p : PaloEspanyola.values()) {
+			for (ValorEspanyola v : ValorEspanyola.values()) {
+				bar.ponerCarta(new CartaEspanyolaBrisca(v, p));
 			}
 		}
 		return bar;
 	}
+
 	private void enviarCartas() {
-		for(int i = turno; i < j.size(); i++) {
-			((JugadorServidorBrisca)j.get(i)).enviarCarta(cartas.sacarCarta());
+		for (int i = turno; i < j.size(); i++) {
+			((JugadorServidorBrisca) j.get(i)).enviarCarta(cartas.sacarCarta());
 		}
-		for(int i = 0; i < turno; i++) {
-			((JugadorServidorBrisca)j.get(i)).enviarCarta(cartas.sacarCarta());
+		for (int i = 0; i < turno; i++) {
+			((JugadorServidorBrisca) j.get(i)).enviarCarta(cartas.sacarCarta());
 		}
 	}
-	
-	private List<CartaEspanyolaBrisca> recibirCartas(){
+
+	private List<CartaEspanyolaBrisca> recibirCartas() {
 		List<CartaEspanyolaBrisca> lista = new LinkedList<>();
-		for(int i = turno; i < j.size(); i++) {
-			((JugadorServidorBrisca)j.get(i)).enviarCartas(lista);
-			lista.add(((JugadorServidorBrisca)j.get(i)).recibirCarta());
+		for (int i = turno; i < j.size(); i++) {
+			if (j.get(i) instanceof BriscaBot bb) {
+				bb.setMesa(lista);
+			} else {
+				((JugadorServidorBrisca) j.get(i)).enviarCartas(lista);
+			}
+			lista.add(((JugadorServidorBrisca) j.get(i)).recibirCarta());
 		}
-		for(int i = 0; i < turno; i++) {
-			((JugadorServidorBrisca)j.get(i)).enviarCartas(lista);
-			lista.add(((JugadorServidorBrisca)j.get(i)).recibirCarta());
+		for (int i = 0; i < turno; i++) {
+			if (j.get(i) instanceof BriscaBot bb) {
+				bb.setMesa(lista);
+			} else {
+				((JugadorServidorBrisca) j.get(i)).enviarCartas(lista);
+			}
+			lista.add(((JugadorServidorBrisca) j.get(i)).recibirCarta());
 		}
 		return lista;
 	}
-	
+
 	private int determinarGanador(List<CartaEspanyolaBrisca> bd) {
 		int i = 0;
 		CartaEspanyolaBrisca br = bd.getFirst();
-		for(CartaEspanyolaBrisca ca: bd) {
-			if(ca.mismoPalo(triunfo) || ca.mismoPalo(br)) {
-				if(ca.maiorValor(br)) {
-					ca = br;
+		for (CartaEspanyolaBrisca ca : bd) {
+			if (ca!=null &&(ca.mismoPalo(triunfo) || ca.mismoPalo(br))) {
+				if (ca.maiorValor(br)) {
+					br = ca;
 				}
 			}
 		}
-		return turno + bd.indexOf(br) > bd.size() ? (turno + bd.indexOf(br)) % bd.size() : turno + bd.indexOf(br);
+		return (turno + bd.indexOf(br)) % j.size();
 	}
-	
+
 	private int getPuntos() {
 		int ptos = 0, c = 0, i = 0, p = 0;
-		
-		for(JugadorServidor or: j) {
-			p = ((JugadorServidorBrisca)or).recibirPuntos();
-			if(p>ptos) {
-				p = ptos;
+
+		for (JugadorServidor or : j) {
+			p = ((JugadorServidorBrisca) or).recibirPuntos();
+			if (p > ptos) {
+				ptos = p;
 				i = c;
 			}
 			c++;
-			
+
 		}
-		
+
 		return i;
 	}
 

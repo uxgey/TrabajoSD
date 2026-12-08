@@ -53,7 +53,7 @@ public class InterfazConsola {
 
 		while (!pb.isVacio()) {
 			System.out.println("~~ TRIUNFO ~~ " + pb.triunfo());
-			if (!(cartas = pb.mostrarMesa()).isEmpty()) {
+			if ((cartas = pb.mostrarMesa()) != null && !cartas.isEmpty()) {
 				System.out.println("\t*** MESA ***");
 				mostrarCartasB(cartas);
 				System.out.println("\t***      ***");
@@ -66,7 +66,6 @@ public class InterfazConsola {
 			if (!fin) {
 				fin = !pb.ponerCarta();
 			}
-			mostrarCartasB(pb.mostrarMesa());
 		}
 
 		System.out.println(pb.determinarGanador() ? "GANASTE" : "PERDISTE");
