@@ -11,7 +11,11 @@ import MD.OPCIONES;
 public class JugadoresBrisca extends Multijugador {
 
 	public JugadoresBrisca() {
-		super(crearSocket());
+		Socket s = crearSocket();
+		super(s);
+		if(s == null) {
+			cerrada = true;
+		}
 		enviar(OPCIONES.BRISCA);
 	}
 
@@ -20,7 +24,6 @@ public class JugadoresBrisca extends Multijugador {
 		try {
 			server = new Socket("127.0.0.1", 9999);
 		} catch (IOException e) {
-			e.printStackTrace();
 		}
 		return server;
 	}

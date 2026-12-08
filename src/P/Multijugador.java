@@ -10,7 +10,7 @@ public abstract class Multijugador {
 	private Socket cliente;
 	private ObjectInputStream in;
 	private ObjectOutputStream out;
-	private boolean cerrada;
+	protected boolean cerrada;
 
 	protected Multijugador(Socket server) {
 		cliente = server;
