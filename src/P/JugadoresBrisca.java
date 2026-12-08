@@ -11,15 +11,18 @@ import MD.OPCIONES;
 public class JugadoresBrisca extends Multijugador {
 	
 	public JugadoresBrisca() {
+		super(crearSocket());
+		enviar(OPCIONES.BRISCA);
+	}
+	
+	private static Socket crearSocket() {
 		Socket server = null;
 		try {
 			server = new Socket("127.0.0.1", 9999);
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		super(server);
-		enviar(OPCIONES.BRISCA);
+		return server;
 	}
 	
 	public CartaEspanyolaBrisca recibirCarta() {

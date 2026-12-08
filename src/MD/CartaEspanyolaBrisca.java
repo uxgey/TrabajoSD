@@ -16,4 +16,18 @@ public class CartaEspanyolaBrisca extends CartaEspanyola implements Serializable
 		return puntos;
 	}
 	
+	public boolean maiorValor(CartaEspanyola carta) {
+		if(carta==null) return false;
+		if(carta == this) return true;
+		
+		if(carta instanceof CartaEspanyolaBrisca ceb) {
+			if(ceb.puntos == puntos) {
+				return super.maiorValor(carta);
+			}else {
+				return puntos > ceb.puntos;
+			}
+		}
+		return false;
+	}
+	
 }

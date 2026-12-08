@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import MD.Baraja;
+import MD.CartaEspanyola;
 import MD.CartaEspanyolaBrisca;
 import MD.PaloEspanyola;
 import MD.ValorEspanyola;
@@ -112,10 +113,14 @@ public class BRISCA {
 		int i = 0;
 		CartaEspanyolaBrisca br = bd.getFirst();
 		for (CartaEspanyolaBrisca ca : bd) {
-			if (ca!=null &&(ca.mismoPalo(triunfo) || ca.mismoPalo(br))) {
-				if (ca.maiorValor(br)) {
+			if (ca != null && ca.mismoPalo(triunfo)) {
+				if (ca.mismoPalo((CartaEspanyola) br)) {
+					br = br.maiorValor(ca) ? br : ca;
+				} else {
 					br = ca;
 				}
+			} else if (ca != null && ca.mismoPalo(br)) {
+				br = br.maiorValor(ca) ? br : ca;
 			}
 		}
 		return (turno + bd.indexOf(br)) % j.size();
