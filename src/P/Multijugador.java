@@ -54,5 +54,9 @@ public abstract class Multijugador {
 			e.printStackTrace();
 		}
 	}
+	
+	public boolean conexionCerrada() {
+		return cliente.isClosed();
+	}
 
 }
