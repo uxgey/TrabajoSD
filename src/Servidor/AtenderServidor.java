@@ -18,6 +18,7 @@ public class AtenderServidor extends Thread {
 	private BlockingDeque<Clientes> bris;
 	
 	public AtenderServidor(Socket cliente, BlockingDeque<Clientes> brisca) {
+		setDaemon(false);
 		this.cliente = cliente;
 		try {
 			out = new ObjectOutputStream(cliente.getOutputStream());
