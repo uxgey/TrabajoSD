@@ -1,8 +1,7 @@
 package Cliente;
 
-import java.io.DataInputStream;
-import java.io.IOException;
 import java.util.List;
+import java.util.Scanner;
 
 import LN.PartidaBrisca;
 import MD.CartaEspanyolaBrisca;
@@ -10,10 +9,10 @@ import MD.Carta;
 
 public class InterfazConsola {
 
-	private DataInputStream in;
+	private Scanner in;
 
 	public InterfazConsola() {
-		in = new DataInputStream(System.in);
+		in = new Scanner(System.in);
 		int op = 3;
 
 		do {
@@ -34,12 +33,8 @@ public class InterfazConsola {
 			System.out.println("\t1.Brisca");
 			System.out.print("\nOPCION: ");
 			try {
-				op = Integer.parseInt(in.readLine());
-			} catch (NumberFormatException e) {
-				e.printStackTrace();
-			} catch (IOException io) {
-				io.printStackTrace();
-			}
+				op = Integer.parseInt(in.nextLine());
+			} catch (NumberFormatException e) {}
 		} while (op != 0 && op != 1);
 
 		return op;
@@ -62,6 +57,9 @@ public class InterfazConsola {
 			mostrarCartas(pb.mostrarCartas());
 			System.out.println(" ###        ###");
 			pb.elegirCarta(leerCarta(pb.mostrarCartas()));
+			if (pb.cerrada()) {
+				break;
+			}
 			pb.anyadirCartasGanadas();
 			if (!fin) {
 				fin = !pb.ponerCarta();
@@ -70,13 +68,17 @@ public class InterfazConsola {
 
 		if (!pb.cerrada()) {
 			System.out.println(pb.determinarGanador() ? "GANASTE" : "PERDISTE");
-			pb.cerrar();
+		} else {
+			System.out.println("CONEXION CERRADA ABRUPTAMENTE");
 		}
+		pb.cerrar();
 	}
 
 	private void mostrarCartas(List<Carta> list) {
+		int i = 0;
 		for (Carta c : list) {
-			System.out.println("\t\t" + c);
+			System.out.println("\t\t" + i + ". " + c);
+			i++;
 		}
 	}
 
@@ -85,17 +87,15 @@ public class InterfazConsola {
 			System.out.println("\t\t" + c);
 		}
 	}
-
-	@SuppressWarnings("deprecation")
+	
 	private CartaEspanyolaBrisca leerCarta(List<Carta> l) {
 		CartaEspanyolaBrisca c = null;
-		int op = 5;
+		int op = -1;
 		do {
 			System.out.print("\nOPCION: ");
 			try {
-				op = Integer.parseInt(in.readLine());
-			} catch (IOException io) {
-			}
+			op = Integer.parseInt(in.nextLine());
+			}catch(NumberFormatException num) {}
 			if (op >= 0 && op < l.size()) {
 				c = (CartaEspanyolaBrisca) l.get(op);
 			}

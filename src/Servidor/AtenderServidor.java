@@ -42,13 +42,13 @@ public class AtenderServidor extends Thread {
 					
 					if(bris.contains(c)) {
 						bris.remove(c);
-						jugador.add(new JuegaServ(out,in));
+						jugador.add(new JuegaServ(cliente,out,in));
 						jugador.add(new BriscaBot());
 					}
 				}else {
 					Clientes s = bris.pollFirst();
-					jugador.add(new JuegaServ(s.out(),s.in()));
-					jugador.add(new JuegaServ(out,in));
+					jugador.add(new JuegaServ(s.get(),s.out(),s.in()));
+					jugador.add(new JuegaServ(cliente,out,in));
 				}
 				BRISCA bris = new BRISCA(jugador);
 			}

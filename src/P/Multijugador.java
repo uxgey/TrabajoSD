@@ -10,6 +10,7 @@ public abstract class Multijugador {
 	private Socket cliente;
 	private ObjectInputStream in;
 	private ObjectOutputStream out;
+	private boolean cerrada;
 
 	protected Multijugador(Socket server) {
 		cliente = server;
@@ -19,9 +20,9 @@ public abstract class Multijugador {
 			out.flush();
 
 			in = new ObjectInputStream(server.getInputStream());
+			cerrada = false;
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			cerrada = true;
 		}
 
 	}
@@ -33,11 +34,8 @@ public abstract class Multijugador {
 				o = in.readObject();
 			}
 		} catch (ClassNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			cerrada = true;
 		}
 
 		return o;
@@ -45,18 +43,17 @@ public abstract class Multijugador {
 
 	public void enviar(Object o) {
 		try {
-			if (!cliente.isClosed()) {
+			if (!cerrada && !cliente.isClosed()) {
 				out.writeObject(o);
 				out.flush();
 			}
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			cerrada = true;
 		}
 	}
 	
 	public boolean conexionCerrada() {
-		return cliente.isClosed();
+		return cerrada || cliente.isClosed();
 	}
 	
 	public void cerrar() {

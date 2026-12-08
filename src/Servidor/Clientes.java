@@ -36,4 +36,7 @@ public class Clientes {
 		return out;
 	}
 
+	public Socket get() {
+		return cliente;
+	}
 }

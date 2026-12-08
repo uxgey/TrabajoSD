@@ -36,8 +36,11 @@ public class BRISCA {
 			}
 		}
 
-		while (!cartas.isVacio()) {
+		while (!conexionesCerradas() && !cartas.isVacio()) {
 			mesa = recibirCartas();
+			if (conexionesCerradas()) {
+				break;
+			}
 			turno = determinarGanador(mesa);
 			for (int i = 0; i < j.size(); i++) {
 				((JugadorServidorBrisca) j.get(i)).enviarCartas(i == turno ? mesa : null);
@@ -49,24 +52,50 @@ public class BRISCA {
 			}
 		}
 
-		for (int i = 0; i < 3; i++) {
-			mesa = recibirCartas();
-			turno = determinarGanador(mesa);
-			for (int c = 0; c < j.size(); c++) {
-				((JugadorServidorBrisca) j.get(c)).enviarCartas(c == turno ? mesa : null);
-				if (i == 0) {
-					((JugadorServidorBrisca) j.get(c)).enviarCarta(null);
+		if (!conexionesCerradas()) {
+			for (int i = 0; i < 3; i++) {
+				if (conexionesCerradas()) {
+					break;
+				}
+				mesa = recibirCartas();
+				turno = determinarGanador(mesa);
+				for (int c = 0; c < j.size(); c++) {
+					((JugadorServidorBrisca) j.get(c)).enviarCartas(c == turno ? mesa : null);
+					if (i == 0) {
+						((JugadorServidorBrisca) j.get(c)).enviarCarta(null);
+					}
 				}
 			}
-		}
 
-		turno = getPuntos();
-		for (int i = 0; i < j.size(); i++) {
-			if (((JugadorServidorBrisca) j.get(i)) instanceof JuegaServ jug) {
-				jug.enviarGanador(i == turno);
+			if (conexionesCerradas()) {
+				turno = getPuntos();
+				for (int i = 0; i < j.size(); i++) {
+					if (((JugadorServidorBrisca) j.get(i)) instanceof JuegaServ jug) {
+						jug.enviarGanador(i == turno);
+					}
+				}
+			}
+
+		}
+		cerrarConexiones();
+
+	}
+
+	private boolean conexionesCerradas() {
+		for (JugadorServidor s : j) {
+			if (s != null && s instanceof JuegaServ js && js.conexionCerrada()) {
+				return true;
 			}
 		}
+		return false;
+	}
 
+	private void cerrarConexiones() {
+		for (JugadorServidor s : j) {
+			if (s != null && s instanceof JuegaServ js && !js.conexionCerrada()) {
+				js.cerrar();
+			}
+		}
 	}
 
 	private Baraja crearBaraja() {
