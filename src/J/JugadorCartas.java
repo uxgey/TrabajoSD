@@ -6,7 +6,7 @@ import java.util.List;
 
 import MD.Carta;
 
-public abstract class JugadorCartas {
+public abstract class JugadorCartas implements JugarCartas {
 
 	private ManoCartas mano;
 	

@@ -4,7 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 import MD.CartaEspanyolaBrisca;
 
-public class JugadorBrisca extends JugadorCartas implements JugarBrisca {
+public class JugadorBrisca extends JugadorCartas implements JugarConPuntos {
 
 	private List<CartaEspanyolaBrisca> cartasGanadas;
 

@@ -7,7 +7,7 @@ import MD.Carta;
 import MD.CartaEspanyola;
 import MD.CartaEspanyolaBrisca;
 
-public class JugadorBriscaBot extends JugadorCartas implements JugarBrisca {
+public class JugadorBriscaBot extends JugadorCartas implements JugarConPuntos {
 
 	private JugadorBrisca jugador;
 	private CartaEspanyolaBrisca triunfo;

@@ -4,7 +4,7 @@ import java.util.List;
 
 import MD.CartaEspanyolaBrisca;
 
-public interface JugarBrisca {
+public interface JugarConPuntos {
 	
 	public void cartasGanadas(List<CartaEspanyolaBrisca> carta);
 	
